@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found — PhishGuard{% endblock %}
+
+{% block content %}
+<section class="error-page">
+  <div>
+    <span class="error-code">404</span>
+    <h1>This route does not resolve.</h1>
+    <p>The page you requested is not part of PhishGuard. Head back to the scanner, or open the model lab to inspect the detection engine.</p>
+    <div class="verdict-actions" style="justify-content:center">
+      <a class="button button-primary" href="{{ url_for('index') }}">Open the scanner</a>
+      <a class="button button-ghost" href="{{ url_for('analytics') }}">View model lab</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

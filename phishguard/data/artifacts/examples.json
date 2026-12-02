@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://baseballlibrary.com/ballplayers/player.php?name=Cookie_Lavagetto_1912",
+    "label": "benign",
+    "probability": 0.0058,
+    "source": "mitake"
+  },
+  {
+    "url": "https://'www.pearsonhighered.com/educator/academic/product/0,,0201770040,00\\%2Ben-USS_01DBC.html'",
+    "label": "benign",
+    "probability": 0.0616,
+    "source": "mitake"
+  },
+  {
+    "url": "https://www.nslegislature.ca",
+    "label": "benign",
+    "probability": 0.0297,
+    "source": "phiusiil"
+  },
+  {
+    "url": "https://microsoft-office365t.myportfolio.com/",
+    "label": "phishing",
+    "probability": 0.9996,
+    "source": "phiusiil"
+  },
+  {
+    "url": "https://humble-holy-sauroposeidon.glitch.me/pride.html",
+    "label": "phishing",
+    "probability": 0.9987,
+    "source": "phishdb"
+  },
+  {
+    "url": "https://long-king-63b8.rembidatinxrnae.workers.dev/a7f451a8-9494-4d4d-b7e0-ca790403cbc9",
+    "label": "phishing",
+    "probability": 0.9998,
+    "source": "phishdb"
+  }
+]

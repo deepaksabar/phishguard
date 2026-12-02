@@ -1,0 +1,2520 @@
+{
+  "generated_at": "2026-12-02T12:01:18.954394+00:00",
+  "dataset": {
+    "rows": 141874,
+    "train_rows": 113499,
+    "test_rows": 28375,
+    "domains": 77065,
+    "feature_count": 48,
+    "positive_class": "phishing",
+    "class_counts": {
+      "benign": 70937,
+      "phishing": 70937
+    },
+    "source_counts": {
+      "curated": {
+        "benign": 113,
+        "phishing": 0
+      },
+      "mitake": {
+        "benign": 52311,
+        "phishing": 0
+      },
+      "modern": {
+        "benign": 3669,
+        "phishing": 0
+      },
+      "phishdb": {
+        "benign": 0,
+        "phishing": 33209
+      },
+      "phiusiil": {
+        "benign": 14844,
+        "phishing": 37728
+      }
+    },
+    "sources": {
+      "phiusiil": {
+        "name": "PhiUSIIL Phishing URL Dataset",
+        "url": "https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset",
+        "license": "CC BY 4.0"
+      },
+      "mitake": {
+        "name": "Phishing URLs and Benign URLs",
+        "url": "https://huggingface.co/datasets/Mitake/PhishingURLsANDBenignURLs",
+        "license": "CC BY-SA 4.0"
+      },
+      "modern": {
+        "name": "Modern benign URLs from public sitemaps",
+        "url": "Majestic Million seeds + site sitemaps",
+        "license": "Majestic Million (CC BY 3.0) seeds; public sitemap URLs"
+      },
+      "phishdb": {
+        "name": "Phishing.Database active links",
+        "url": "https://github.com/Phishing-Database/Phishing.Database",
+        "license": "MIT"
+      },
+      "curated": {
+        "name": "Curated official brand login pages",
+        "url": "Official brand websites",
+        "license": "URLs only"
+      }
+    },
+    "license": "CC BY 4.0 / CC BY-SA 4.0 / MIT"
+  },
+  "split": {
+    "strategy": "Stratified 80/20 holdout",
+    "test_size": 0.2,
+    "random_state": 42
+  },
+  "best_model": "xgboost",
+  "best_model_name": "XGBoost",
+  "inference_ms": 90.11,
+  "inference_note": "Sum of per-model single-URL medians; excludes feature extraction and JSON overhead.",
+  "models": [
+    {
+      "accuracy": 0.8494801762114538,
+      "balanced_accuracy": 0.8494782099083351,
+      "precision": 0.8933671850206284,
+      "recall": 0.7936843589201381,
+      "f1": 0.8405807920570341,
+      "roc_auc": 0.930040091977771,
+      "mcc": 0.7033510810749094,
+      "specificity": 0.9052720608965322,
+      "false_positive_rate": 0.09472793910346772,
+      "train_seconds": 1.0,
+      "batch_latency_ms": 0.0004,
+      "confusion_matrix": {
+        "tn": 12844,
+        "fp": 1344,
+        "fn": 2927,
+        "tp": 11260
+      },
+      "roc": {
+        "fpr": [
+          0.0,
+          0.0013,
+          0.0038,
+          0.0071,
+          0.0107,
+          0.0148,
+          0.0194,
+          0.0245,
+          0.0303,
+          0.0355,
+          0.0419,
+          0.0481,
+          0.0543,
+          0.061,
+          0.0686,
+          0.0762,
+          0.0832,
+          0.0914,
+          0.1006,
+          0.1107,
+          0.1197,
+          0.1304,
+          0.1402,
+          0.1505,
+          0.1613,
+          0.1737,
+          0.1856,
+          0.1967,
+          0.2085,
+          0.2219,
+          0.2341,
+          0.2442,
+          0.2569,
+          0.2713,
+          0.2835,
+          0.2995,
+          0.3169,
+          0.3346,
+          0.355,
+          0.3745,
+          0.3941,
+          0.4194,
+          0.4413,
+          0.4623,
+          0.49,
+          0.5178,
+          0.5441,
+          0.5677,
+          0.5935,
+          0.6171,
+          0.642,
+          0.6737,
+          0.7089,
+          0.7702,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.2869,
+          0.4224,
+          0.499,
+          0.5615,
+          0.5977,
+          0.6289,
+          0.6572,
+          0.6741,
+          0.6935,
+          0.7107,
+          0.7251,
+          0.7376,
+          0.749,
+          0.7598,
+          0.7713,
+          0.7812,
+          0.7907,
+          0.8005,
+          0.8091,
+          0.8184,
+          0.8261,
+          0.8339,
+          0.8425,
+          0.8509,
+          0.8578,
+          0.8654,
+          0.8728,
+          0.8802,
+          0.8876,
+          0.895,
+          0.9028,
+          0.9096,
+          0.917,
+          0.9245,
+          0.9309,
+          0.9366,
+          0.9428,
+          0.9471,
+          0.9517,
+          0.9561,
+          0.9593,
+          0.9625,
+          0.9657,
+          0.9686,
+          0.9712,
+          0.9737,
+          0.9764,
+          0.9793,
+          0.9822,
+          0.9855,
+          0.989,
+          0.9927,
+          0.9972,
+          1.0
+        ]
+      },
+      "by_source": {
+        "curated": {
+          "n": 25,
+          "accuracy": 0.88
+        },
+        "mitake": {
+          "n": 10469,
+          "accuracy": 0.9161
+        },
+        "modern": {
+          "n": 720,
+          "accuracy": 0.9056
+        },
+        "phishdb": {
+          "n": 6730,
+          "accuracy": 0.8423
+        },
+        "phiusiil": {
+          "n": 10431,
+          "accuracy": 0.7832
+        }
+      },
+      "latency_ms": 0.205,
+      "model": "Logistic Regression",
+      "key": "logistic_regression",
+      "short": "LR",
+      "color": "#22d3ee",
+      "size_mb": 0.0
+    },
+    {
+      "accuracy": 0.8441233480176211,
+      "balanced_accuracy": 0.8441213469313157,
+      "precision": 0.8881997455470738,
+      "recall": 0.7873405230140269,
+      "f1": 0.8347345215409334,
+      "roc_auc": 0.9249293003007136,
+      "mcc": 0.6927258913525761,
+      "specificity": 0.9009021708486045,
+      "false_positive_rate": 0.09909782915139555,
+      "train_seconds": 20.15,
+      "batch_latency_ms": 0.0006,
+      "confusion_matrix": {
+        "tn": 12782,
+        "fp": 1406,
+        "fn": 3017,
+        "tp": 11170
+      },
+      "roc": {
+        "fpr": [
+          0.0,
+          0.0006,
+          0.0034,
+          0.0068,
+          0.0109,
+          0.0145,
+          0.019,
+          0.0248,
+          0.0312,
+          0.0376,
+          0.0431,
+          0.05,
+          0.0563,
+          0.063,
+          0.0708,
+          0.0789,
+          0.088,
+          0.0967,
+          0.1071,
+          0.1178,
+          0.1274,
+          0.137,
+          0.1484,
+          0.1596,
+          0.1711,
+          0.1843,
+          0.1974,
+          0.2134,
+          0.2249,
+          0.2385,
+          0.2539,
+          0.2671,
+          0.2802,
+          0.2946,
+          0.3091,
+          0.3272,
+          0.3444,
+          0.3597,
+          0.3781,
+          0.3935,
+          0.4139,
+          0.4325,
+          0.4525,
+          0.4741,
+          0.4985,
+          0.5198,
+          0.5485,
+          0.5736,
+          0.5983,
+          0.6249,
+          0.6501,
+          0.6828,
+          0.7136,
+          0.7731,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.2853,
+          0.4109,
+          0.4962,
+          0.5464,
+          0.5822,
+          0.6177,
+          0.6471,
+          0.6667,
+          0.685,
+          0.7019,
+          0.7176,
+          0.7298,
+          0.7402,
+          0.7525,
+          0.7637,
+          0.7739,
+          0.7848,
+          0.7952,
+          0.8041,
+          0.8137,
+          0.8222,
+          0.8304,
+          0.8383,
+          0.8458,
+          0.853,
+          0.8601,
+          0.8675,
+          0.8755,
+          0.8819,
+          0.8881,
+          0.8946,
+          0.9022,
+          0.9104,
+          0.9171,
+          0.9235,
+          0.9299,
+          0.9364,
+          0.9417,
+          0.9467,
+          0.9516,
+          0.9568,
+          0.9607,
+          0.9652,
+          0.9686,
+          0.9724,
+          0.9756,
+          0.9787,
+          0.9819,
+          0.985,
+          0.9878,
+          0.9901,
+          0.9933,
+          0.9973,
+          1.0
+        ]
+      },
+      "by_source": {
+        "curated": {
+          "n": 25,
+          "accuracy": 0.88
+        },
+        "mitake": {
+          "n": 10469,
+          "accuracy": 0.9119
+        },
+        "modern": {
+          "n": 720,
+          "accuracy": 0.8931
+        },
+        "phishdb": {
+          "n": 6730,
+          "accuracy": 0.8403
+        },
+        "phiusiil": {
+          "n": 10431,
+          "accuracy": 0.7751
+        }
+      },
+      "latency_ms": 2.378,
+      "model": "Support Vector Machine",
+      "key": "svm",
+      "short": "SVM",
+      "color": "#38bdf8",
+      "size_mb": 0.0
+    },
+    {
+      "accuracy": 0.9020264317180616,
+      "balanced_accuracy": 0.9020253237153761,
+      "precision": 0.928995863106431,
+      "recall": 0.8705857475153309,
+      "f1": 0.8988428789753293,
+      "roc_auc": 0.9505765094769331,
+      "mcc": 0.8056463403233691,
+      "specificity": 0.9334648999154215,
+      "false_positive_rate": 0.06653510008457851,
+      "train_seconds": 1.35,
+      "batch_latency_ms": 0.0002,
+      "confusion_matrix": {
+        "tn": 13244,
+        "fp": 944,
+        "fn": 1836,
+        "tp": 12351
+      },
+      "roc": {
+        "fpr": [
+          0.0,
+          0.0249,
+          0.0253,
+          0.0257,
+          0.0271,
+          0.03,
+          0.0374,
+          0.0392,
+          0.046,
+          0.0473,
+          0.0555,
+          0.0565,
+          0.0607,
+          0.0622,
+          0.067,
+          0.0677,
+          0.0724,
+          0.0787,
+          0.0939,
+          0.0974,
+          0.156,
+          0.1654,
+          0.1679,
+          0.1809,
+          0.1842,
+          0.1945,
+          0.1992,
+          0.2196,
+          0.2255,
+          0.2408,
+          0.2516,
+          0.2597,
+          0.2713,
+          0.2765,
+          0.2835,
+          0.3005,
+          0.3084,
+          0.3129,
+          0.3201,
+          0.3256,
+          0.3272,
+          0.3514,
+          0.3631,
+          0.3659,
+          0.3696,
+          0.3872,
+          0.4046,
+          0.4164,
+          0.4191,
+          0.4321,
+          0.4524,
+          0.4596,
+          0.471,
+          0.4925,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.7858,
+          0.7869,
+          0.7901,
+          0.7947,
+          0.8062,
+          0.8265,
+          0.8313,
+          0.8449,
+          0.8462,
+          0.8603,
+          0.8611,
+          0.8645,
+          0.8657,
+          0.8708,
+          0.8713,
+          0.8751,
+          0.8795,
+          0.8912,
+          0.8929,
+          0.9247,
+          0.9317,
+          0.9327,
+          0.9385,
+          0.9398,
+          0.9439,
+          0.9453,
+          0.9521,
+          0.9535,
+          0.9564,
+          0.959,
+          0.9605,
+          0.9624,
+          0.9635,
+          0.9648,
+          0.9664,
+          0.9673,
+          0.9677,
+          0.9683,
+          0.9691,
+          0.9691,
+          0.97,
+          0.9706,
+          0.9707,
+          0.9712,
+          0.9727,
+          0.9734,
+          0.9738,
+          0.9741,
+          0.9744,
+          0.975,
+          0.9753,
+          0.9755,
+          0.9758,
+          1.0
+        ]
+      },
+      "by_source": {
+        "curated": {
+          "n": 25,
+          "accuracy": 0.84
+        },
+        "mitake": {
+          "n": 10469,
+          "accuracy": 0.9239
+        },
+        "modern": {
+          "n": 720,
+          "accuracy": 0.9639
+        },
+        "phishdb": {
+          "n": 6730,
+          "accuracy": 0.8579
+        },
+        "phiusiil": {
+          "n": 10431,
+          "accuracy": 0.9044
+        }
+      },
+      "latency_ms": 0.189,
+      "model": "Decision Tree",
+      "key": "decision_tree",
+      "short": "DT",
+      "color": "#a78bfa",
+      "size_mb": 0.12
+    },
+    {
+      "accuracy": 0.9073480176211454,
+      "balanced_accuracy": 0.9073467469205727,
+      "precision": 0.9390003038590095,
+      "recall": 0.8712906181715655,
+      "f1": 0.9038792000292494,
+      "roc_auc": 0.9708339372029995,
+      "mcc": 0.8168217666973425,
+      "specificity": 0.9434028756695799,
+      "false_positive_rate": 0.05659712433042007,
+      "train_seconds": 5.28,
+      "batch_latency_ms": 0.0054,
+      "confusion_matrix": {
+        "tn": 13385,
+        "fp": 803,
+        "fn": 1826,
+        "tp": 12361
+      },
+      "roc": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0001,
+          0.0002,
+          0.0006,
+          0.0021,
+          0.0051,
+          0.0087,
+          0.0123,
+          0.0161,
+          0.0207,
+          0.0258,
+          0.0305,
+          0.0351,
+          0.0388,
+          0.0423,
+          0.0457,
+          0.0493,
+          0.0537,
+          0.0583,
+          0.0634,
+          0.0677,
+          0.072,
+          0.0773,
+          0.0836,
+          0.0918,
+          0.098,
+          0.1048,
+          0.1137,
+          0.1232,
+          0.1386,
+          0.162,
+          0.1884,
+          0.212,
+          0.2366,
+          0.2585,
+          0.2791,
+          0.3034,
+          0.3244,
+          0.354,
+          0.3817,
+          0.4074,
+          0.4436,
+          0.4815,
+          0.5202,
+          0.5637,
+          0.595,
+          0.6195,
+          0.6438,
+          0.6849,
+          0.789,
+          0.8655,
+          0.9244,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.1118,
+          0.1487,
+          0.1903,
+          0.3135,
+          0.4457,
+          0.5583,
+          0.6346,
+          0.6833,
+          0.7171,
+          0.7458,
+          0.7615,
+          0.7778,
+          0.7901,
+          0.8027,
+          0.8157,
+          0.8282,
+          0.8418,
+          0.8533,
+          0.8659,
+          0.8751,
+          0.8836,
+          0.8936,
+          0.9033,
+          0.9119,
+          0.9203,
+          0.9277,
+          0.9351,
+          0.9404,
+          0.9467,
+          0.9514,
+          0.9564,
+          0.9603,
+          0.9632,
+          0.9654,
+          0.9673,
+          0.9691,
+          0.9709,
+          0.9731,
+          0.9754,
+          0.9775,
+          0.9808,
+          0.9844,
+          0.987,
+          0.9896,
+          0.9928,
+          0.995,
+          0.9962,
+          0.997,
+          0.9982,
+          0.9989,
+          0.9996,
+          0.9998,
+          0.9999,
+          1.0
+        ]
+      },
+      "by_source": {
+        "curated": {
+          "n": 25,
+          "accuracy": 0.92
+        },
+        "mitake": {
+          "n": 10469,
+          "accuracy": 0.9436
+        },
+        "modern": {
+          "n": 720,
+          "accuracy": 0.9819
+        },
+        "phishdb": {
+          "n": 6730,
+          "accuracy": 0.8822
+        },
+        "phiusiil": {
+          "n": 10431,
+          "accuracy": 0.882
+        }
+      },
+      "latency_ms": 18.956,
+      "model": "Random Forest",
+      "key": "random_forest",
+      "short": "RF",
+      "color": "#34d399",
+      "size_mb": 22.04
+    },
+    {
+      "accuracy": 0.8636123348017621,
+      "balanced_accuracy": 0.863609438243921,
+      "precision": 0.9351328553353015,
+      "recall": 0.7814196095016565,
+      "f1": 0.8513939021580523,
+      "roc_auc": 0.9435889549649652,
+      "mcc": 0.7372507397666477,
+      "specificity": 0.9457992669861855,
+      "false_positive_rate": 0.05420073301381449,
+      "train_seconds": 3.78,
+      "batch_latency_ms": 0.0052,
+      "confusion_matrix": {
+        "tn": 13419,
+        "fp": 769,
+        "fn": 3101,
+        "tp": 11086
+      },
+      "roc": {
+        "fpr": [
+          0.0,
+          0.0001,
+          0.0001,
+          0.0013,
+          0.0042,
+          0.0075,
+          0.0116,
+          0.0158,
+          0.0205,
+          0.0264,
+          0.032,
+          0.0376,
+          0.0434,
+          0.0497,
+          0.0559,
+          0.0639,
+          0.0717,
+          0.0796,
+          0.0889,
+          0.0979,
+          0.1073,
+          0.118,
+          0.1274,
+          0.1365,
+          0.1439,
+          0.1517,
+          0.1582,
+          0.1642,
+          0.1723,
+          0.1816,
+          0.1931,
+          0.2097,
+          0.2319,
+          0.2523,
+          0.274,
+          0.2946,
+          0.3175,
+          0.3435,
+          0.3676,
+          0.3889,
+          0.4154,
+          0.4376,
+          0.4588,
+          0.4915,
+          0.5278,
+          0.5635,
+          0.5949,
+          0.6263,
+          0.6575,
+          0.6909,
+          0.7251,
+          0.7721,
+          0.8271,
+          0.9051,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0658,
+          0.2385,
+          0.3838,
+          0.4569,
+          0.5608,
+          0.6215,
+          0.6617,
+          0.688,
+          0.709,
+          0.7247,
+          0.7419,
+          0.7588,
+          0.772,
+          0.7842,
+          0.7947,
+          0.8043,
+          0.8133,
+          0.821,
+          0.8291,
+          0.8363,
+          0.8434,
+          0.8506,
+          0.8592,
+          0.8685,
+          0.8781,
+          0.8899,
+          0.9006,
+          0.91,
+          0.9187,
+          0.9252,
+          0.9287,
+          0.9315,
+          0.934,
+          0.9364,
+          0.9396,
+          0.943,
+          0.9467,
+          0.9514,
+          0.9557,
+          0.9606,
+          0.9658,
+          0.971,
+          0.9755,
+          0.9796,
+          0.9833,
+          0.9863,
+          0.9893,
+          0.992,
+          0.9943,
+          0.9962,
+          0.998,
+          0.9995,
+          1.0,
+          1.0
+        ]
+      },
+      "by_source": {
+        "curated": {
+          "n": 25,
+          "accuracy": 0.96
+        },
+        "mitake": {
+          "n": 10469,
+          "accuracy": 0.9507
+        },
+        "modern": {
+          "n": 720,
+          "accuracy": 0.9889
+        },
+        "phishdb": {
+          "n": 6730,
+          "accuracy": 0.8328
+        },
+        "phiusiil": {
+          "n": 10431,
+          "accuracy": 0.7872
+        }
+      },
+      "latency_ms": 17.956,
+      "model": "Extra Trees",
+      "key": "extra_trees",
+      "short": "ET",
+      "color": "#4ade80",
+      "size_mb": 11.93
+    },
+    {
+      "accuracy": 0.9455154185022027,
+      "balanced_accuracy": 0.9455150557649666,
+      "precision": 0.9548758546239654,
+      "recall": 0.935222386692042,
+      "f1": 0.9449469411010611,
+      "roc_auc": 0.9865584673317888,
+      "mcc": 0.8912195375273456,
+      "specificity": 0.9558077248378912,
+      "false_positive_rate": 0.04419227516210882,
+      "train_seconds": 12.86,
+      "batch_latency_ms": 0.0054,
+      "confusion_matrix": {
+        "tn": 13561,
+        "fp": 627,
+        "fn": 919,
+        "tp": 13268
+      },
+      "roc": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0001,
+          0.0002,
+          0.0002,
+          0.0006,
+          0.0006,
+          0.0007,
+          0.0008,
+          0.0014,
+          0.003,
+          0.0054,
+          0.0085,
+          0.0118,
+          0.0154,
+          0.0191,
+          0.0234,
+          0.0281,
+          0.0328,
+          0.0389,
+          0.0439,
+          0.0502,
+          0.0567,
+          0.0642,
+          0.0728,
+          0.0823,
+          0.0952,
+          0.1104,
+          0.1255,
+          0.1457,
+          0.1652,
+          0.1916,
+          0.2172,
+          0.2401,
+          0.2638,
+          0.2862,
+          0.3056,
+          0.3254,
+          0.3463,
+          0.376,
+          0.4079,
+          0.4416,
+          0.4805,
+          0.5146,
+          0.5393,
+          0.5741,
+          0.6015,
+          0.6331,
+          0.6583,
+          0.6848,
+          0.7187,
+          0.768,
+          0.8264,
+          0.9037,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0976,
+          0.1901,
+          0.2736,
+          0.3942,
+          0.4866,
+          0.5318,
+          0.5759,
+          0.6185,
+          0.6893,
+          0.7617,
+          0.8075,
+          0.8438,
+          0.8645,
+          0.8817,
+          0.8953,
+          0.9053,
+          0.9137,
+          0.923,
+          0.9289,
+          0.935,
+          0.9412,
+          0.9462,
+          0.951,
+          0.9555,
+          0.9601,
+          0.964,
+          0.9679,
+          0.9715,
+          0.9749,
+          0.9777,
+          0.9808,
+          0.9834,
+          0.9858,
+          0.9877,
+          0.9895,
+          0.9905,
+          0.9915,
+          0.9931,
+          0.9941,
+          0.9956,
+          0.9968,
+          0.9971,
+          0.9973,
+          0.9975,
+          0.998,
+          0.9983,
+          0.9985,
+          0.9989,
+          0.9992,
+          0.9994,
+          0.9996,
+          0.9999,
+          1.0,
+          1.0
+        ]
+      },
+      "by_source": {
+        "curated": {
+          "n": 25,
+          "accuracy": 0.92
+        },
+        "mitake": {
+          "n": 10469,
+          "accuracy": 0.9438
+        },
+        "modern": {
+          "n": 720,
+          "accuracy": 0.9875
+        },
+        "phishdb": {
+          "n": 6730,
+          "accuracy": 0.9156
+        },
+        "phiusiil": {
+          "n": 10431,
+          "accuracy": 0.9637
+        }
+      },
+      "latency_ms": 25.923,
+      "model": "Gradient Boosting",
+      "key": "gradient_boosting",
+      "short": "GB",
+      "color": "#fbbf24",
+      "size_mb": 1.07
+    },
+    {
+      "accuracy": 0.8988193832599118,
+      "balanced_accuracy": 0.898818631712713,
+      "precision": 0.9165807686644087,
+      "recall": 0.8774934799464298,
+      "f1": 0.8966113291800208,
+      "roc_auc": 0.9635998170674842,
+      "mcc": 0.7983646838117324,
+      "specificity": 0.9201437834789963,
+      "false_positive_rate": 0.07985621652100366,
+      "train_seconds": 69.76,
+      "batch_latency_ms": 0.0218,
+      "confusion_matrix": {
+        "tn": 13055,
+        "fp": 1133,
+        "fn": 1738,
+        "tp": 12449
+      },
+      "roc": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0001,
+          0.0001,
+          0.0001,
+          0.0002,
+          0.0003,
+          0.0004,
+          0.0006,
+          0.0009,
+          0.0017,
+          0.0024,
+          0.0034,
+          0.0045,
+          0.007,
+          0.0107,
+          0.0146,
+          0.0189,
+          0.0238,
+          0.029,
+          0.0367,
+          0.0422,
+          0.0487,
+          0.0558,
+          0.063,
+          0.0713,
+          0.0828,
+          0.0937,
+          0.1075,
+          0.1204,
+          0.136,
+          0.1536,
+          0.172,
+          0.2055,
+          0.2275,
+          0.2477,
+          0.2952,
+          0.3302,
+          0.3612,
+          0.4032,
+          0.4404,
+          0.476,
+          0.5321,
+          0.5709,
+          0.6143,
+          0.642,
+          0.6744,
+          0.7131,
+          0.7534,
+          0.7949,
+          0.8339,
+          0.8819,
+          0.9197,
+          0.9579,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0443,
+          0.0897,
+          0.1535,
+          0.1992,
+          0.2525,
+          0.3031,
+          0.3466,
+          0.4021,
+          0.4537,
+          0.4999,
+          0.5418,
+          0.58,
+          0.619,
+          0.6468,
+          0.6801,
+          0.7095,
+          0.7302,
+          0.7484,
+          0.765,
+          0.7874,
+          0.8034,
+          0.8194,
+          0.8372,
+          0.8521,
+          0.8683,
+          0.8804,
+          0.8936,
+          0.9034,
+          0.9121,
+          0.9204,
+          0.9332,
+          0.9397,
+          0.9526,
+          0.9589,
+          0.9634,
+          0.9681,
+          0.9736,
+          0.9778,
+          0.9812,
+          0.9839,
+          0.987,
+          0.991,
+          0.9924,
+          0.9945,
+          0.996,
+          0.9977,
+          0.9984,
+          0.9992,
+          0.9995,
+          0.9997,
+          0.9999,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "by_source": {
+        "curated": {
+          "n": 25,
+          "accuracy": 0.88
+        },
+        "mitake": {
+          "n": 10469,
+          "accuracy": 0.9198
+        },
+        "modern": {
+          "n": 720,
+          "accuracy": 0.9569
+        },
+        "phishdb": {
+          "n": 6730,
+          "accuracy": 0.8837
+        },
+        "phiusiil": {
+          "n": 10431,
+          "accuracy": 0.8836
+        }
+      },
+      "latency_ms": 23.503,
+      "model": "AdaBoost",
+      "key": "adaboost",
+      "short": "AB",
+      "color": "#fb923c",
+      "size_mb": 0.23
+    },
+    {
+      "accuracy": 0.9468546255506608,
+      "balanced_accuracy": 0.9468541833258683,
+      "precision": 0.958354421227677,
+      "recall": 0.934306054838937,
+      "f1": 0.9461774573488472,
+      "roc_auc": 0.986975336124637,
+      "mcc": 0.8939906452903114,
+      "specificity": 0.9594023118127996,
+      "false_positive_rate": 0.04059768818720045,
+      "train_seconds": 4.27,
+      "batch_latency_ms": 0.0017,
+      "confusion_matrix": {
+        "tn": 13612,
+        "fp": 576,
+        "fn": 932,
+        "tp": 13255
+      },
+      "roc": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0001,
+          0.0001,
+          0.0001,
+          0.0001,
+          0.0001,
+          0.0002,
+          0.0003,
+          0.0004,
+          0.0009,
+          0.0013,
+          0.0016,
+          0.0023,
+          0.0047,
+          0.0082,
+          0.0121,
+          0.0164,
+          0.0205,
+          0.0261,
+          0.0316,
+          0.0389,
+          0.0446,
+          0.0536,
+          0.0629,
+          0.0725,
+          0.0854,
+          0.0977,
+          0.1132,
+          0.1396,
+          0.1631,
+          0.1973,
+          0.2288,
+          0.2597,
+          0.2915,
+          0.3198,
+          0.3464,
+          0.3719,
+          0.4051,
+          0.4505,
+          0.4858,
+          0.5264,
+          0.5591,
+          0.5927,
+          0.6195,
+          0.6592,
+          0.7009,
+          0.7702,
+          0.8633,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.025,
+          0.0474,
+          0.0711,
+          0.0922,
+          0.1133,
+          0.133,
+          0.156,
+          0.1799,
+          0.206,
+          0.2414,
+          0.2843,
+          0.331,
+          0.4043,
+          0.4721,
+          0.5852,
+          0.6486,
+          0.6847,
+          0.7453,
+          0.8048,
+          0.8384,
+          0.868,
+          0.8879,
+          0.9032,
+          0.9143,
+          0.9242,
+          0.9325,
+          0.9388,
+          0.9448,
+          0.9513,
+          0.9572,
+          0.9624,
+          0.9674,
+          0.9713,
+          0.9751,
+          0.9789,
+          0.9822,
+          0.9855,
+          0.9884,
+          0.9904,
+          0.992,
+          0.9934,
+          0.9946,
+          0.9953,
+          0.9961,
+          0.9968,
+          0.9973,
+          0.998,
+          0.9982,
+          0.9986,
+          0.9989,
+          0.9992,
+          0.9995,
+          0.9998,
+          1.0
+        ]
+      },
+      "by_source": {
+        "curated": {
+          "n": 25,
+          "accuracy": 0.92
+        },
+        "mitake": {
+          "n": 10469,
+          "accuracy": 0.9491
+        },
+        "modern": {
+          "n": 720,
+          "accuracy": 0.9875
+        },
+        "phishdb": {
+          "n": 6730,
+          "accuracy": 0.914
+        },
+        "phiusiil": {
+          "n": 10431,
+          "accuracy": 0.9631
+        }
+      },
+      "latency_ms": 0.632,
+      "model": "XGBoost",
+      "key": "xgboost",
+      "short": "XGB",
+      "color": "#fb7185",
+      "size_mb": 1.3
+    },
+    {
+      "accuracy": 0.9425903083700441,
+      "balanced_accuracy": 0.9425897506321828,
+      "precision": 0.9570534284466443,
+      "recall": 0.9267639388172271,
+      "f1": 0.9416651745747538,
+      "roc_auc": 0.984435024607577,
+      "mcc": 0.8856241075187592,
+      "specificity": 0.9584155624471384,
+      "false_positive_rate": 0.04158443755286157,
+      "train_seconds": 95.15,
+      "batch_latency_ms": 0.0012,
+      "confusion_matrix": {
+        "tn": 13598,
+        "fp": 590,
+        "fn": 1039,
+        "tp": 13148
+      },
+      "roc": {
+        "fpr": [
+          0.0,
+          0.0003,
+          0.0004,
+          0.0005,
+          0.0008,
+          0.0013,
+          0.002,
+          0.0023,
+          0.0031,
+          0.0046,
+          0.007,
+          0.0097,
+          0.0126,
+          0.0157,
+          0.0187,
+          0.0224,
+          0.0266,
+          0.0309,
+          0.0354,
+          0.0414,
+          0.046,
+          0.0524,
+          0.0572,
+          0.0642,
+          0.0724,
+          0.0811,
+          0.0904,
+          0.1026,
+          0.1161,
+          0.1324,
+          0.1482,
+          0.168,
+          0.1873,
+          0.2101,
+          0.2327,
+          0.2482,
+          0.2711,
+          0.2913,
+          0.3142,
+          0.3375,
+          0.3686,
+          0.4009,
+          0.4481,
+          0.482,
+          0.5187,
+          0.5486,
+          0.5836,
+          0.6048,
+          0.6316,
+          0.6582,
+          0.6854,
+          0.7232,
+          0.7702,
+          0.8255,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.2374,
+          0.4029,
+          0.4611,
+          0.5399,
+          0.5891,
+          0.6337,
+          0.6863,
+          0.7356,
+          0.778,
+          0.8135,
+          0.8401,
+          0.859,
+          0.8735,
+          0.8861,
+          0.8964,
+          0.9049,
+          0.9125,
+          0.9188,
+          0.9265,
+          0.9316,
+          0.938,
+          0.943,
+          0.9472,
+          0.9514,
+          0.955,
+          0.9593,
+          0.9634,
+          0.9667,
+          0.9697,
+          0.9723,
+          0.9754,
+          0.978,
+          0.9805,
+          0.9829,
+          0.9848,
+          0.9858,
+          0.9872,
+          0.9885,
+          0.9896,
+          0.9911,
+          0.9926,
+          0.9939,
+          0.9951,
+          0.9958,
+          0.9965,
+          0.9969,
+          0.9971,
+          0.9977,
+          0.998,
+          0.9984,
+          0.9989,
+          0.9992,
+          0.9994,
+          1.0
+        ]
+      },
+      "by_source": {
+        "curated": {
+          "n": 25,
+          "accuracy": 0.96
+        },
+        "mitake": {
+          "n": 10469,
+          "accuracy": 0.9478
+        },
+        "modern": {
+          "n": 720,
+          "accuracy": 0.9778
+        },
+        "phishdb": {
+          "n": 6730,
+          "accuracy": 0.903
+        },
+        "phiusiil": {
+          "n": 10431,
+          "accuracy": 0.9604
+        }
+      },
+      "latency_ms": 0.364,
+      "model": "MLP Classifier",
+      "key": "mlp",
+      "short": "MLP",
+      "color": "#c084fc",
+      "size_mb": 0.33
+    }
+  ],
+  "robustness": {
+    "model": "XGBoost",
+    "strategy": "Domain-disjoint GroupShuffleSplit (80/20)",
+    "train_size": 114930,
+    "test_size": 26944,
+    "accuracy": 0.9342,
+    "f1": 0.9289,
+    "roc_auc": 0.9823,
+    "train_seconds": 14.69
+  },
+  "feature_importance": [
+    {
+      "feature": "hostname_digit_count",
+      "label": "Digits in hostname",
+      "group": "Host",
+      "importance": 0.20606
+    },
+    {
+      "feature": "common_tld",
+      "label": "Common TLD",
+      "group": "Host",
+      "importance": 0.12208
+    },
+    {
+      "feature": "keyword_count",
+      "label": "Suspicious keywords",
+      "group": "Content",
+      "importance": 0.09996
+    },
+    {
+      "feature": "hostname_hyphen_count",
+      "label": "Hyphens in hostname",
+      "group": "Host",
+      "importance": 0.06144
+    },
+    {
+      "feature": "official_brand_domain",
+      "label": "Official brand domain",
+      "group": "Reputation",
+      "importance": 0.04762
+    },
+    {
+      "feature": "has_at_symbol",
+      "label": "@ in URL",
+      "group": "Obfuscation",
+      "importance": 0.03438
+    },
+    {
+      "feature": "brand_in_path",
+      "label": "Brand in path",
+      "group": "Content",
+      "importance": 0.03286
+    },
+    {
+      "feature": "digit_letter_transitions",
+      "label": "Digit/letter switches",
+      "group": "Obfuscation",
+      "importance": 0.0326
+    },
+    {
+      "feature": "suspicious_tld",
+      "label": "Suspicious TLD",
+      "group": "Host",
+      "importance": 0.03227
+    },
+    {
+      "feature": "hostname_length",
+      "label": "Hostname length",
+      "group": "Structure",
+      "importance": 0.02128
+    },
+    {
+      "feature": "is_shortener",
+      "label": "URL shortener",
+      "group": "Host",
+      "importance": 0.01944
+    },
+    {
+      "feature": "hostname_token_count",
+      "label": "Hostname tokens",
+      "group": "Host",
+      "importance": 0.01914
+    },
+    {
+      "feature": "url_length",
+      "label": "URL length",
+      "group": "Structure",
+      "importance": 0.01898
+    },
+    {
+      "feature": "path_keyword_count",
+      "label": "Path keywords",
+      "group": "Content",
+      "importance": 0.01818
+    },
+    {
+      "feature": "longest_token",
+      "label": "Longest token",
+      "group": "Structure",
+      "importance": 0.01643
+    },
+    {
+      "feature": "brand_impersonation",
+      "label": "Brand impersonation",
+      "group": "Content",
+      "importance": 0.01576
+    },
+    {
+      "feature": "has_www",
+      "label": "WWW prefix",
+      "group": "Host",
+      "importance": 0.01421
+    },
+    {
+      "feature": "num_hyphens",
+      "label": "Hyphen count",
+      "group": "Structure",
+      "importance": 0.01336
+    },
+    {
+      "feature": "num_underscores",
+      "label": "Underscore count",
+      "group": "Structure",
+      "importance": 0.01305
+    },
+    {
+      "feature": "num_subdomains",
+      "label": "Subdomain depth",
+      "group": "Host",
+      "importance": 0.01185
+    },
+    {
+      "feature": "path_word_count",
+      "label": "Path word count",
+      "group": "Content",
+      "importance": 0.01093
+    },
+    {
+      "feature": "tld_length",
+      "label": "TLD length",
+      "group": "Host",
+      "importance": 0.01088
+    },
+    {
+      "feature": "path_length",
+      "label": "Path length",
+      "group": "Structure",
+      "importance": 0.00879
+    },
+    {
+      "feature": "num_percent_encoded",
+      "label": "Percent-encoded chars",
+      "group": "Obfuscation",
+      "importance": 0.0085
+    },
+    {
+      "feature": "path_depth",
+      "label": "Path depth",
+      "group": "Structure",
+      "importance": 0.00839
+    },
+    {
+      "feature": "embedded_url_count",
+      "label": "Embedded URLs",
+      "group": "Obfuscation",
+      "importance": 0.0081
+    },
+    {
+      "feature": "num_slashes",
+      "label": "Slash count",
+      "group": "Structure",
+      "importance": 0.00687
+    },
+    {
+      "feature": "num_digits",
+      "label": "Digit count",
+      "group": "Structure",
+      "importance": 0.00669
+    },
+    {
+      "feature": "num_dots",
+      "label": "Dot count",
+      "group": "Structure",
+      "importance": 0.00646
+    },
+    {
+      "feature": "has_hex_encoding",
+      "label": "Hex obfuscation",
+      "group": "Obfuscation",
+      "importance": 0.00624
+    },
+    {
+      "feature": "path_avg_word_length",
+      "label": "Path word length",
+      "group": "Content",
+      "importance": 0.00621
+    },
+    {
+      "feature": "special_ratio",
+      "label": "Special char ratio",
+      "group": "Structure",
+      "importance": 0.00581
+    },
+    {
+      "feature": "hostname_consonant_run",
+      "label": "Consonant run",
+      "group": "Host",
+      "importance": 0.00537
+    },
+    {
+      "feature": "hostname_entropy",
+      "label": "Hostname entropy",
+      "group": "Host",
+      "importance": 0.00535
+    },
+    {
+      "feature": "letter_ratio",
+      "label": "Letter ratio",
+      "group": "Structure",
+      "importance": 0.00513
+    },
+    {
+      "feature": "double_slash_path",
+      "label": "Double slash in path",
+      "group": "Obfuscation",
+      "importance": 0.0051
+    },
+    {
+      "feature": "digit_ratio",
+      "label": "Digit ratio",
+      "group": "Structure",
+      "importance": 0.00476
+    },
+    {
+      "feature": "num_special_chars",
+      "label": "Special characters",
+      "group": "Structure",
+      "importance": 0.00455
+    },
+    {
+      "feature": "num_letters",
+      "label": "Letter count",
+      "group": "Structure",
+      "importance": 0.0044
+    },
+    {
+      "feature": "has_fragment",
+      "label": "Fragment present",
+      "group": "Structure",
+      "importance": 0.00366
+    },
+    {
+      "feature": "num_params",
+      "label": "Query parameters",
+      "group": "Structure",
+      "importance": 0.00338
+    },
+    {
+      "feature": "query_length",
+      "label": "Query length",
+      "group": "Structure",
+      "importance": 0.00333
+    },
+    {
+      "feature": "url_entropy",
+      "label": "URL entropy",
+      "group": "Structure",
+      "importance": 0.0027
+    },
+    {
+      "feature": "suspicious_extension",
+      "label": "Dangerous extension",
+      "group": "Content",
+      "importance": 0.00264
+    },
+    {
+      "feature": "has_punycode",
+      "label": "Punycode / IDN",
+      "group": "Obfuscation",
+      "importance": 0.00161
+    },
+    {
+      "feature": "has_port",
+      "label": "Explicit port",
+      "group": "Host",
+      "importance": 0.00144
+    },
+    {
+      "feature": "is_ip",
+      "label": "IP-address host",
+      "group": "Host",
+      "importance": 0.00118
+    },
+    {
+      "feature": "brand_keyword_combo",
+      "label": "Brand + keyword combo",
+      "group": "Content",
+      "importance": 0.00056
+    }
+  ],
+  "feature_stats": {
+    "url_length": {
+      "benign_mean": 45.704,
+      "phishing_mean": 62.9128,
+      "mean": 54.3084,
+      "std": 60.911,
+      "label": "URL length",
+      "description": "Total number of characters in the URL.",
+      "group": "Structure"
+    },
+    "hostname_length": {
+      "benign_mean": 16.1429,
+      "phishing_mean": 24.2106,
+      "mean": 20.1768,
+      "std": 10.0476,
+      "label": "Hostname length",
+      "description": "Characters in the hostname (domain + subdomains).",
+      "group": "Structure"
+    },
+    "path_length": {
+      "benign_mean": 19.0257,
+      "phishing_mean": 17.4732,
+      "mean": 18.2495,
+      "std": 32.2901,
+      "label": "Path length",
+      "description": "Characters in the URL path.",
+      "group": "Structure"
+    },
+    "query_length": {
+      "benign_mean": 2.4558,
+      "phishing_mean": 13.342,
+      "mean": 7.8989,
+      "std": 45.5552,
+      "label": "Query length",
+      "description": "Characters in the query string.",
+      "group": "Structure"
+    },
+    "num_dots": {
+      "benign_mean": 1.7969,
+      "phishing_mean": 2.45,
+      "mean": 2.1234,
+      "std": 2.6743,
+      "label": "Dot count",
+      "description": "Number of dots in the URL.",
+      "group": "Structure"
+    },
+    "num_hyphens": {
+      "benign_mean": 1.1436,
+      "phishing_mean": 0.9651,
+      "mean": 1.0544,
+      "std": 2.3536,
+      "label": "Hyphen count",
+      "description": "Number of hyphens in the URL.",
+      "group": "Structure"
+    },
+    "num_underscores": {
+      "benign_mean": 0.2629,
+      "phishing_mean": 0.1584,
+      "mean": 0.2107,
+      "std": 1.0316,
+      "label": "Underscore count",
+      "description": "Number of underscores in the URL.",
+      "group": "Structure"
+    },
+    "num_slashes": {
+      "benign_mean": 3.4686,
+      "phishing_mean": 3.5213,
+      "mean": 3.495,
+      "std": 2.2039,
+      "label": "Slash count",
+      "description": "Number of forward slashes in the URL.",
+      "group": "Structure"
+    },
+    "num_digits": {
+      "benign_mean": 2.4092,
+      "phishing_mean": 8.4022,
+      "mean": 5.4057,
+      "std": 17.1933,
+      "label": "Digit count",
+      "description": "Number of digit characters in the URL.",
+      "group": "Structure"
+    },
+    "num_letters": {
+      "benign_mean": 34.9609,
+      "phishing_mean": 45.6243,
+      "mean": 40.2926,
+      "std": 43.081,
+      "label": "Letter count",
+      "description": "Number of alphabetic characters in the URL.",
+      "group": "Structure"
+    },
+    "num_special_chars": {
+      "benign_mean": 0.6525,
+      "phishing_mean": 0.7719,
+      "mean": 0.7122,
+      "std": 4.3056,
+      "label": "Special characters",
+      "description": "Count of @ ? = & % # + ~ ! $ * ( ) ; , ' characters.",
+      "group": "Structure"
+    },
+    "num_params": {
+      "benign_mean": 0.1352,
+      "phishing_mean": 0.2517,
+      "mean": 0.1934,
+      "std": 0.8969,
+      "label": "Query parameters",
+      "description": "Number of parameters in the query string.",
+      "group": "Structure"
+    },
+    "has_fragment": {
+      "benign_mean": 0.0002,
+      "phishing_mean": 0.0039,
+      "mean": 0.002,
+      "std": 0.0452,
+      "label": "Fragment present",
+      "description": "Whether the URL contains a # fragment.",
+      "group": "Structure"
+    },
+    "digit_ratio": {
+      "benign_mean": 0.033,
+      "phishing_mean": 0.0828,
+      "mean": 0.0579,
+      "std": 0.0929,
+      "label": "Digit ratio",
+      "description": "Digits divided by total URL length.",
+      "group": "Structure"
+    },
+    "letter_ratio": {
+      "benign_mean": 0.7783,
+      "phishing_mean": 0.743,
+      "mean": 0.7607,
+      "std": 0.0901,
+      "label": "Letter ratio",
+      "description": "Letters divided by total URL length.",
+      "group": "Structure"
+    },
+    "special_ratio": {
+      "benign_mean": 0.0067,
+      "phishing_mean": 0.0052,
+      "mean": 0.006,
+      "std": 0.021,
+      "label": "Special char ratio",
+      "description": "Special characters divided by total URL length.",
+      "group": "Structure"
+    },
+    "url_entropy": {
+      "benign_mean": 4.0885,
+      "phishing_mean": 4.2354,
+      "mean": 4.1619,
+      "std": 0.3987,
+      "label": "URL entropy",
+      "description": "Shannon entropy of the full URL (higher = more random).",
+      "group": "Structure"
+    },
+    "hostname_entropy": {
+      "benign_mean": 3.2943,
+      "phishing_mean": 3.6147,
+      "mean": 3.4545,
+      "std": 0.4266,
+      "label": "Hostname entropy",
+      "description": "Shannon entropy of the hostname.",
+      "group": "Host"
+    },
+    "longest_token": {
+      "benign_mean": 10.778,
+      "phishing_mean": 21.2441,
+      "mean": 16.0111,
+      "std": 32.4752,
+      "label": "Longest token",
+      "description": "Length of the longest uninterrupted alphanumeric run.",
+      "group": "Structure"
+    },
+    "num_percent_encoded": {
+      "benign_mean": 0.2954,
+      "phishing_mean": 0.1067,
+      "mean": 0.2011,
+      "std": 3.5113,
+      "label": "Percent-encoded chars",
+      "description": "Number of %XX escape sequences in the URL.",
+      "group": "Obfuscation"
+    },
+    "path_depth": {
+      "benign_mean": 1.2903,
+      "phishing_mean": 1.2427,
+      "mean": 1.2665,
+      "std": 2.1341,
+      "label": "Path depth",
+      "description": "Number of non-empty path segments.",
+      "group": "Structure"
+    },
+    "is_ip": {
+      "benign_mean": 0.0001,
+      "phishing_mean": 0.0091,
+      "mean": 0.0046,
+      "std": 0.0675,
+      "label": "IP-address host",
+      "description": "Hostname is a raw IPv4/IPv6 address instead of a domain.",
+      "group": "Host"
+    },
+    "has_port": {
+      "benign_mean": 0.0002,
+      "phishing_mean": 0.0011,
+      "mean": 0.0007,
+      "std": 0.0256,
+      "label": "Explicit port",
+      "description": "URL specifies a non-default network port.",
+      "group": "Host"
+    },
+    "num_subdomains": {
+      "benign_mean": 0.507,
+      "phishing_mean": 0.9537,
+      "mean": 0.7304,
+      "std": 0.7563,
+      "label": "Subdomain depth",
+      "description": "Number of subdomain labels before the registrable domain.",
+      "group": "Host"
+    },
+    "tld_length": {
+      "benign_mean": 2.8447,
+      "phishing_mean": 2.8258,
+      "mean": 2.8353,
+      "std": 0.5995,
+      "label": "TLD length",
+      "description": "Character length of the top-level domain.",
+      "group": "Host"
+    },
+    "suspicious_tld": {
+      "benign_mean": 0.0152,
+      "phishing_mean": 0.1913,
+      "mean": 0.1032,
+      "std": 0.3043,
+      "label": "Suspicious TLD",
+      "description": "TLD is frequently abused for phishing (e.g. .tk, .xyz, .top).",
+      "group": "Host"
+    },
+    "common_tld": {
+      "benign_mean": 0.9634,
+      "phishing_mean": 0.7231,
+      "mean": 0.8433,
+      "std": 0.3635,
+      "label": "Common TLD",
+      "description": "TLD is in the widely trusted common set (com, org, edu, gov, etc.).",
+      "group": "Host"
+    },
+    "hostname_digit_count": {
+      "benign_mean": 0.0749,
+      "phishing_mean": 1.9379,
+      "mean": 1.0064,
+      "std": 3.067,
+      "label": "Digits in hostname",
+      "description": "Number of digits in the hostname.",
+      "group": "Host"
+    },
+    "hostname_hyphen_count": {
+      "benign_mean": 0.064,
+      "phishing_mean": 0.5921,
+      "mean": 0.328,
+      "std": 0.8119,
+      "label": "Hyphens in hostname",
+      "description": "Number of hyphens in the hostname.",
+      "group": "Host"
+    },
+    "has_www": {
+      "benign_mean": 0.3035,
+      "phishing_mean": 0.2721,
+      "mean": 0.2878,
+      "std": 0.4527,
+      "label": "WWW prefix",
+      "description": "Hostname begins with the www subdomain.",
+      "group": "Host"
+    },
+    "has_punycode": {
+      "benign_mean": 0.0,
+      "phishing_mean": 0.0014,
+      "mean": 0.0007,
+      "std": 0.0268,
+      "label": "Punycode / IDN",
+      "description": "Hostname contains punycode (xn--), often used for homograph attacks.",
+      "group": "Obfuscation"
+    },
+    "has_at_symbol": {
+      "benign_mean": 0.0012,
+      "phishing_mean": 0.0169,
+      "mean": 0.009,
+      "std": 0.0945,
+      "label": "@ in URL",
+      "description": "URL contains an @ character, which can hide the real destination.",
+      "group": "Obfuscation"
+    },
+    "double_slash_path": {
+      "benign_mean": 0.0,
+      "phishing_mean": 0.0026,
+      "mean": 0.0013,
+      "std": 0.0363,
+      "label": "Double slash in path",
+      "description": "Path contains //, a common redirect/obfuscation trick.",
+      "group": "Obfuscation"
+    },
+    "is_shortener": {
+      "benign_mean": 0.0,
+      "phishing_mean": 0.0035,
+      "mean": 0.0018,
+      "std": 0.0419,
+      "label": "URL shortener",
+      "description": "Hostname belongs to a known URL-shortening service.",
+      "group": "Host"
+    },
+    "keyword_count": {
+      "benign_mean": 0.021,
+      "phishing_mean": 0.2974,
+      "mean": 0.1592,
+      "std": 0.6307,
+      "label": "Suspicious keywords",
+      "description": "Count of credential/urgency keywords such as login, verify, secure.",
+      "group": "Content"
+    },
+    "brand_impersonation": {
+      "benign_mean": 0.0013,
+      "phishing_mean": 0.0239,
+      "mean": 0.0126,
+      "std": 0.1116,
+      "label": "Brand impersonation",
+      "description": "A well-known brand appears in the hostname but not on its official domain.",
+      "group": "Content"
+    },
+    "suspicious_extension": {
+      "benign_mean": 0.0013,
+      "phishing_mean": 0.0038,
+      "mean": 0.0026,
+      "std": 0.0504,
+      "label": "Dangerous extension",
+      "description": "Path ends in an executable or archive extension (exe, apk, zip, ...).",
+      "group": "Content"
+    },
+    "has_hex_encoding": {
+      "benign_mean": 0.0123,
+      "phishing_mean": 0.0067,
+      "mean": 0.0095,
+      "std": 0.097,
+      "label": "Hex obfuscation",
+      "description": "URL contains three or more percent-encoded characters.",
+      "group": "Obfuscation"
+    },
+    "hostname_token_count": {
+      "benign_mean": 2.6228,
+      "phishing_mean": 3.5856,
+      "mean": 3.1042,
+      "std": 1.2209,
+      "label": "Hostname tokens",
+      "description": "Number of hyphen/dot separated tokens in the hostname.",
+      "group": "Host"
+    },
+    "path_keyword_count": {
+      "benign_mean": 0.0091,
+      "phishing_mean": 0.1404,
+      "mean": 0.0747,
+      "std": 0.407,
+      "label": "Path keywords",
+      "description": "Suspicious keywords found specifically in the path.",
+      "group": "Content"
+    },
+    "official_brand_domain": {
+      "benign_mean": 0.0501,
+      "phishing_mean": 0.0,
+      "mean": 0.025,
+      "std": 0.1563,
+      "label": "Official brand domain",
+      "description": "Hostname belongs to the verified domain of a well-known brand.",
+      "group": "Reputation"
+    },
+    "brand_keyword_combo": {
+      "benign_mean": 0.0,
+      "phishing_mean": 0.0064,
+      "mean": 0.0032,
+      "std": 0.0565,
+      "label": "Brand + keyword combo",
+      "description": "Brand impersonation appears together with credential keywords.",
+      "group": "Content"
+    },
+    "hostname_consonant_run": {
+      "benign_mean": 3.3293,
+      "phishing_mean": 4.1812,
+      "mean": 3.7552,
+      "std": 1.8489,
+      "label": "Consonant run",
+      "description": "Longest consonant run in the hostname (random domains score high).",
+      "group": "Host"
+    },
+    "digit_letter_transitions": {
+      "benign_mean": 0.5423,
+      "phishing_mean": 6.0661,
+      "mean": 3.3042,
+      "std": 13.7538,
+      "label": "Digit/letter switches",
+      "description": "Count of digit-to-letter transitions, typical of random tokens.",
+      "group": "Obfuscation"
+    },
+    "embedded_url_count": {
+      "benign_mean": 0.0015,
+      "phishing_mean": 0.0143,
+      "mean": 0.0079,
+      "std": 0.1218,
+      "label": "Embedded URLs",
+      "description": "Number of http(s) fragments hidden in the path or query.",
+      "group": "Obfuscation"
+    },
+    "path_word_count": {
+      "benign_mean": 2.3693,
+      "phishing_mean": 1.6415,
+      "mean": 2.0054,
+      "std": 3.5928,
+      "label": "Path word count",
+      "description": "Number of alphabetic words (3+ letters) in the path.",
+      "group": "Content"
+    },
+    "path_avg_word_length": {
+      "benign_mean": 3.2127,
+      "phishing_mean": 2.5185,
+      "mean": 2.8656,
+      "std": 3.3973,
+      "label": "Path word length",
+      "description": "Average length of alphabetic words in the path.",
+      "group": "Content"
+    },
+    "brand_in_path": {
+      "benign_mean": 0.004,
+      "phishing_mean": 0.0253,
+      "mean": 0.0146,
+      "std": 0.1201,
+      "label": "Brand in path",
+      "description": "A well-known brand name appears in the URL path.",
+      "group": "Content"
+    }
+  },
+  "features": {
+    "url_length": {
+      "label": "URL length",
+      "description": "Total number of characters in the URL.",
+      "group": "Structure"
+    },
+    "hostname_length": {
+      "label": "Hostname length",
+      "description": "Characters in the hostname (domain + subdomains).",
+      "group": "Structure"
+    },
+    "path_length": {
+      "label": "Path length",
+      "description": "Characters in the URL path.",
+      "group": "Structure"
+    },
+    "query_length": {
+      "label": "Query length",
+      "description": "Characters in the query string.",
+      "group": "Structure"
+    },
+    "num_dots": {
+      "label": "Dot count",
+      "description": "Number of dots in the URL.",
+      "group": "Structure"
+    },
+    "num_hyphens": {
+      "label": "Hyphen count",
+      "description": "Number of hyphens in the URL.",
+      "group": "Structure"
+    },
+    "num_underscores": {
+      "label": "Underscore count",
+      "description": "Number of underscores in the URL.",
+      "group": "Structure"
+    },
+    "num_slashes": {
+      "label": "Slash count",
+      "description": "Number of forward slashes in the URL.",
+      "group": "Structure"
+    },
+    "num_digits": {
+      "label": "Digit count",
+      "description": "Number of digit characters in the URL.",
+      "group": "Structure"
+    },
+    "num_letters": {
+      "label": "Letter count",
+      "description": "Number of alphabetic characters in the URL.",
+      "group": "Structure"
+    },
+    "num_special_chars": {
+      "label": "Special characters",
+      "description": "Count of @ ? = & % # + ~ ! $ * ( ) ; , ' characters.",
+      "group": "Structure"
+    },
+    "num_params": {
+      "label": "Query parameters",
+      "description": "Number of parameters in the query string.",
+      "group": "Structure"
+    },
+    "has_fragment": {
+      "label": "Fragment present",
+      "description": "Whether the URL contains a # fragment.",
+      "group": "Structure"
+    },
+    "digit_ratio": {
+      "label": "Digit ratio",
+      "description": "Digits divided by total URL length.",
+      "group": "Structure"
+    },
+    "letter_ratio": {
+      "label": "Letter ratio",
+      "description": "Letters divided by total URL length.",
+      "group": "Structure"
+    },
+    "special_ratio": {
+      "label": "Special char ratio",
+      "description": "Special characters divided by total URL length.",
+      "group": "Structure"
+    },
+    "url_entropy": {
+      "label": "URL entropy",
+      "description": "Shannon entropy of the full URL (higher = more random).",
+      "group": "Structure"
+    },
+    "hostname_entropy": {
+      "label": "Hostname entropy",
+      "description": "Shannon entropy of the hostname.",
+      "group": "Host"
+    },
+    "longest_token": {
+      "label": "Longest token",
+      "description": "Length of the longest uninterrupted alphanumeric run.",
+      "group": "Structure"
+    },
+    "num_percent_encoded": {
+      "label": "Percent-encoded chars",
+      "description": "Number of %XX escape sequences in the URL.",
+      "group": "Obfuscation"
+    },
+    "path_depth": {
+      "label": "Path depth",
+      "description": "Number of non-empty path segments.",
+      "group": "Structure"
+    },
+    "is_ip": {
+      "label": "IP-address host",
+      "description": "Hostname is a raw IPv4/IPv6 address instead of a domain.",
+      "group": "Host"
+    },
+    "has_port": {
+      "label": "Explicit port",
+      "description": "URL specifies a non-default network port.",
+      "group": "Host"
+    },
+    "num_subdomains": {
+      "label": "Subdomain depth",
+      "description": "Number of subdomain labels before the registrable domain.",
+      "group": "Host"
+    },
+    "tld_length": {
+      "label": "TLD length",
+      "description": "Character length of the top-level domain.",
+      "group": "Host"
+    },
+    "suspicious_tld": {
+      "label": "Suspicious TLD",
+      "description": "TLD is frequently abused for phishing (e.g. .tk, .xyz, .top).",
+      "group": "Host"
+    },
+    "common_tld": {
+      "label": "Common TLD",
+      "description": "TLD is in the widely trusted common set (com, org, edu, gov, etc.).",
+      "group": "Host"
+    },
+    "hostname_digit_count": {
+      "label": "Digits in hostname",
+      "description": "Number of digits in the hostname.",
+      "group": "Host"
+    },
+    "hostname_hyphen_count": {
+      "label": "Hyphens in hostname",
+      "description": "Number of hyphens in the hostname.",
+      "group": "Host"
+    },
+    "has_www": {
+      "label": "WWW prefix",
+      "description": "Hostname begins with the www subdomain.",
+      "group": "Host"
+    },
+    "has_punycode": {
+      "label": "Punycode / IDN",
+      "description": "Hostname contains punycode (xn--), often used for homograph attacks.",
+      "group": "Obfuscation"
+    },
+    "has_at_symbol": {
+      "label": "@ in URL",
+      "description": "URL contains an @ character, which can hide the real destination.",
+      "group": "Obfuscation"
+    },
+    "double_slash_path": {
+      "label": "Double slash in path",
+      "description": "Path contains //, a common redirect/obfuscation trick.",
+      "group": "Obfuscation"
+    },
+    "is_shortener": {
+      "label": "URL shortener",
+      "description": "Hostname belongs to a known URL-shortening service.",
+      "group": "Host"
+    },
+    "keyword_count": {
+      "label": "Suspicious keywords",
+      "description": "Count of credential/urgency keywords such as login, verify, secure.",
+      "group": "Content"
+    },
+    "brand_impersonation": {
+      "label": "Brand impersonation",
+      "description": "A well-known brand appears in the hostname but not on its official domain.",
+      "group": "Content"
+    },
+    "suspicious_extension": {
+      "label": "Dangerous extension",
+      "description": "Path ends in an executable or archive extension (exe, apk, zip, ...).",
+      "group": "Content"
+    },
+    "has_hex_encoding": {
+      "label": "Hex obfuscation",
+      "description": "URL contains three or more percent-encoded characters.",
+      "group": "Obfuscation"
+    },
+    "hostname_token_count": {
+      "label": "Hostname tokens",
+      "description": "Number of hyphen/dot separated tokens in the hostname.",
+      "group": "Host"
+    },
+    "path_keyword_count": {
+      "label": "Path keywords",
+      "description": "Suspicious keywords found specifically in the path.",
+      "group": "Content"
+    },
+    "official_brand_domain": {
+      "label": "Official brand domain",
+      "description": "Hostname belongs to the verified domain of a well-known brand.",
+      "group": "Reputation"
+    },
+    "brand_keyword_combo": {
+      "label": "Brand + keyword combo",
+      "description": "Brand impersonation appears together with credential keywords.",
+      "group": "Content"
+    },
+    "hostname_consonant_run": {
+      "label": "Consonant run",
+      "description": "Longest consonant run in the hostname (random domains score high).",
+      "group": "Host"
+    },
+    "digit_letter_transitions": {
+      "label": "Digit/letter switches",
+      "description": "Count of digit-to-letter transitions, typical of random tokens.",
+      "group": "Obfuscation"
+    },
+    "embedded_url_count": {
+      "label": "Embedded URLs",
+      "description": "Number of http(s) fragments hidden in the path or query.",
+      "group": "Obfuscation"
+    },
+    "path_word_count": {
+      "label": "Path word count",
+      "description": "Number of alphabetic words (3+ letters) in the path.",
+      "group": "Content"
+    },
+    "path_avg_word_length": {
+      "label": "Path word length",
+      "description": "Average length of alphabetic words in the path.",
+      "group": "Content"
+    },
+    "brand_in_path": {
+      "label": "Brand in path",
+      "description": "A well-known brand name appears in the URL path.",
+      "group": "Content"
+    }
+  },
+  "bundle_size_mb": 18.3
+}

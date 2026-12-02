@@ -1,0 +1,363 @@
+{% extends "base.html" %}
+
+{% block title %}Model lab — PhishGuard performance analytics{% endblock %}
+
+{% block content %}
+<section class="analytics-hero">
+  <div class="shell">
+    <div class="analytics-hero-grid">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Model laboratory</span>
+        <h1>Nine models.<br><span class="text-gradient">Measured honestly.</span></h1>
+        <p>
+          Every classifier is trained on the same {{ feature_count }} lexical URL features and scored on a
+          held-out split it has never seen. Explore accuracy, ROC curves, confusion matrices, feature
+          weights and the live verdict stream from this instance.
+        </p>
+      </div>
+      <div class="analytics-meta" id="analytics-meta">
+        <span class="meta-line">run <strong id="meta-generated">loading…</strong></span>
+        <span class="meta-line">best model <strong id="meta-best">{{ best_model_name }}</strong></span>
+        <span class="meta-line">bundle <strong id="meta-bundle">—</strong></span>
+      </div>
+    </div>
+
+    <div class="panel" id="analytics-error" hidden>
+      <div class="panel-head">
+        <div>
+          <span class="panel-kicker">Artifacts missing</span>
+          <h3>Train the models first</h3>
+        </div>
+      </div>
+      <p class="chart-sub">
+        The dashboard reads <code>data/artifacts/metadata.json</code> and <code>models.joblib</code>.
+        Run the training pipeline, then reload this page:
+      </p>
+      <div class="code-card" style="margin-top:14px">
+        <div class="code-head"><span>terminal</span><span class="code-dots"><i></i><i></i><i></i></span></div>
+        <pre><code>python -m data.prepare_dataset
+python -m ml.train</code></pre>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="kpi-grid">
+      <article class="kpi-card is-accent">
+        <span class="kpi-label">Peak accuracy</span>
+        <div class="kpi-value" id="kpi-accuracy">—</div>
+        <div class="kpi-sub" id="kpi-accuracy-sub">held-out split</div>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Best F1</span>
+        <div class="kpi-value" id="kpi-f1">—</div>
+        <div class="kpi-sub" id="kpi-f1-sub">selection metric</div>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Best ROC-AUC</span>
+        <div class="kpi-value" id="kpi-auc">—</div>
+        <div class="kpi-sub" id="kpi-auc-sub">ranking quality</div>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Inference</span>
+        <div class="kpi-value" id="kpi-latency">—</div>
+        <div class="kpi-sub">single URL · nine models</div>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Evaluation set</span>
+        <div class="kpi-value" id="kpi-eval">—</div>
+        <div class="kpi-sub" id="kpi-eval-sub">held-out URLs</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="analytics-section" id="leaderboard">
+  <div class="shell">
+    <div class="section-heading section-heading-inline">
+      <div>
+        <span class="eyebrow">Leaderboard</span>
+        <h2>Model comparison</h2>
+        <p>Ranked by F1 on the stratified 80/20 holdout. The best F1 wins the production slot.</p>
+      </div>
+      <a class="text-link" href="{{ url_for('models') }}" target="_blank" rel="noopener">Raw metrics JSON <span>→</span></a>
+    </div>
+
+    <div class="analytics-grid">
+      <article class="panel chart-card">
+        <div class="chart-head">
+          <div>
+            <span class="panel-kicker">Holdout performance</span>
+            <h3>Nine classifiers, one corpus</h3>
+          </div>
+          <span class="count-pill" id="model-count">9</span>
+        </div>
+        <div class="table-scroll">
+          <table class="leaderboard">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Model</th>
+                <th class="num">Accuracy</th>
+                <th class="num">Precision</th>
+                <th class="num">Recall</th>
+                <th class="num">F1</th>
+                <th class="num">ROC-AUC</th>
+                <th class="num">Latency</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body">
+              <tr><td colspan="8"><div class="skeleton skeleton-line w-80"></div></td></tr>
+              <tr><td colspan="8"><div class="skeleton skeleton-line w-60"></div></td></tr>
+              <tr><td colspan="8"><div class="skeleton skeleton-line w-80"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="panel-footnote">
+          Metric bars are scaled from 90% to 100% so close results remain visible; the printed value is exact.
+          Latency is the median time for one URL through each fitted model, measured on this machine after training.
+          The headline inference figure is the sum of those nine medians; feature extraction and JSON serialization add a few more milliseconds.
+        </p>
+      </article>
+
+      <article class="panel chart-card">
+        <div class="chart-head">
+          <div>
+            <span class="panel-kicker">Discrimination</span>
+            <h3>ROC curves</h3>
+            <p class="chart-sub">True-positive rate against false-positive rate.</p>
+          </div>
+        </div>
+        <div class="chart-legend" id="roc-legend"></div>
+        <div class="chart-holder" id="roc-chart">
+          <div class="chart-empty">Loading curves…</div>
+        </div>
+        <p class="panel-footnote">
+          A perfect classifier hugs the top-left corner. Toggle a model in the legend to isolate its curve.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="analytics-section">
+  <div class="shell">
+    <div class="analytics-grid analytics-grid-wide">
+      <article class="panel chart-card">
+        <div class="chart-head">
+          <div>
+            <span class="panel-kicker">Head-to-head</span>
+            <h3>Accuracy vs F1</h3>
+            <p class="chart-sub">Grouped bars with a truncated vertical axis.</p>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="--swatch:#22d3ee"></span>Accuracy</span>
+            <span class="legend-item"><span class="legend-swatch" style="--swatch:#8b5cf6"></span>F1</span>
+          </div>
+        </div>
+        <div class="chart-holder" id="metric-chart">
+          <div class="chart-empty">Loading comparison…</div>
+        </div>
+        <p class="panel-footnote">
+          Precision and recall are optimised jointly through F1; the leaderboard above shows the raw values.
+        </p>
+      </article>
+
+      <article class="panel chart-card">
+        <div class="chart-head">
+          <div>
+            <span class="panel-kicker">Trade-off</span>
+            <h3>Quality vs speed</h3>
+            <p class="chart-sub">F1 against measured single-URL inference latency (log scale).</p>
+          </div>
+        </div>
+        <div class="chart-holder" id="speed-chart">
+          <div class="chart-empty">Loading trade-offs…</div>
+        </div>
+        <p class="panel-footnote">
+          All nine models run on every scan, so the fastest model still matters: it shapes the total response time.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="analytics-section">
+  <div class="shell">
+    <div class="analytics-grid">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <span class="panel-kicker">Error anatomy</span>
+            <h3>Confusion matrix</h3>
+          </div>
+          <label class="visually-hidden" for="confusion-select">Choose model</label>
+          <select id="confusion-select" class="select-control"></select>
+        </div>
+        <div id="confusion-body">
+          <div class="chart-empty">Loading matrix…</div>
+        </div>
+        <div class="robustness-box" id="robustness-box" hidden></div>
+        <p class="panel-footnote">
+          Rows are the true label, columns the prediction. Threshold fixed at 0.50 for every model.
+        </p>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <span class="panel-kicker">Interpretability</span>
+            <h3>What the winner learned</h3>
+          </div>
+          <span class="count-pill">{{ feature_count }}</span>
+        </div>
+        <div class="feature-importance" id="importance-list">
+          <div class="skeleton skeleton-line w-80"></div>
+          <div class="skeleton skeleton-line w-60"></div>
+          <div class="skeleton skeleton-line w-80"></div>
+        </div>
+        <p class="panel-footnote" id="importance-note">
+          XGBoost split-gain importance. Scheme (HTTP vs HTTPS) is deliberately excluded so the model
+          cannot use transport security as a shortcut.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="analytics-section" id="live">
+  <div class="shell">
+    <div class="section-heading section-heading-inline">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Live telemetry</span>
+        <h2>This instance, right now</h2>
+        <p>Counts and consensus are computed from scans performed here. Nothing is sent to a third party.</p>
+      </div>
+      <a class="text-link" href="{{ url_for('index') }}">Scan a URL <span>→</span></a>
+    </div>
+
+    <div class="analytics-grid">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <span class="panel-kicker">Detection stream</span>
+            <h3>Verdicts and risk</h3>
+          </div>
+          <span class="count-pill" id="live-total">0</span>
+        </div>
+        <div class="live-grid">
+          <div class="live-stat"><strong id="live-phishing">0</strong><small>phishing blocked</small></div>
+          <div class="live-stat"><strong id="live-suspicious">0</strong><small>suspicious flagged</small></div>
+          <div class="live-stat"><strong id="live-safe">0</strong><small>safe verdicts</small></div>
+          <div class="live-stat"><strong id="live-risk">0.0</strong><small>average risk score</small></div>
+          <div class="live-stat"><strong id="live-consensus">0%</strong><small>average model agreement</small></div>
+          <div class="live-stat"><strong id="live-models">9</strong><small>models per scan</small></div>
+        </div>
+        <div class="trend-chart">
+          <span class="panel-kicker">Last seven days</span>
+          <div class="trend-bars" id="trend-bars"></div>
+        </div>
+        <p class="panel-footnote">The most recent 500 scans are retained on disk; older entries roll off automatically.</p>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <span class="panel-kicker">Ensemble behaviour</span>
+            <h3>Live agreement by model</h3>
+          </div>
+          <span class="consensus-pill" id="live-consensus-pill">—</span>
+        </div>
+        <div class="agreement-list" id="live-agreement">
+          <div class="chart-empty">No scans yet. Run one from the scanner to populate live analytics.</div>
+        </div>
+        <p class="panel-footnote">
+          Agreement counts how often each model's vote matches the final verdict, computed over every scan on this instance.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="analytics-section" id="methodology">
+  <div class="shell">
+    <div class="section-heading">
+      <span class="eyebrow">Methodology</span>
+      <h2>How these numbers were produced</h2>
+      <p>Documented, reproducible and deliberately conservative. No metric is copied from a paper or the résumé.</p>
+    </div>
+
+    <div class="method-grid">
+      <article class="method-card">
+        <h3><span>01</span> Labeled corpus</h3>
+        <p>
+          A balanced {{ '{:,}'.format(dataset_rows) if dataset_rows else '—' }}-URL corpus combines modern phishing feeds,
+          real benign deep links, trusted home pages and curated official login pages. Exact duplicates and
+          domains carrying both labels are removed before training.
+        </p>
+      </article>
+      <article class="method-card">
+        <h3><span>02</span> Split protocol</h3>
+        <p>
+          Every model sees the same stratified 80/20 holdout. The winning model is additionally re-trained on a
+          domain-disjoint split, so URL templates from the same host cannot leak between train and test.
+        </p>
+      </article>
+      <article class="method-card">
+        <h3><span>03</span> Lexical only</h3>
+        <p>
+          Features come exclusively from the URL string. Nothing is fetched, so results are fast and cannot be
+          used for SSRF or tracking. The trade-off: a compromised trusted domain cannot be detected by structure alone.
+        </p>
+      </article>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <div class="panel-head">
+        <div>
+          <span class="panel-kicker">Read the fine print</span>
+          <h3>Caveats and known limits</h3>
+        </div>
+      </div>
+      <ul class="caveat-list">
+        <li>The random holdout shares domains between train and test, which inflates scores; the domain-disjoint check is the stricter number.</li>
+        <li>Public phishing feeds contain label noise and dead URLs. Ambiguous domains are dropped, but some noise remains.</li>
+        <li>Older benign URLs (2016-era) dominate the corpus. Modern sitemap URLs are included to counter domain-age bias, not to claim complete coverage.</li>
+        <li>Transport security (HTTP vs HTTPS) is intentionally not a feature. Phishing overwhelmingly uses HTTPS today.</li>
+        <li>A 0.50 threshold is used for the leaderboard. Real deployments should tune the threshold to their false-positive tolerance.</li>
+        <li>This is a research and demonstration tool, not a substitute for a full secure web gateway or threat-intelligence feed.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="analytics-section" id="provenance">
+  <div class="shell">
+    <div class="section-heading section-heading-inline">
+      <div>
+        <span class="eyebrow">Data provenance</span>
+        <h2>Public sources, stated licenses</h2>
+        <p>Only URL strings and labels are retained. No page content, credentials or personal data is collected.</p>
+      </div>
+    </div>
+    <div class="panel table-panel">
+      <div class="table-scroll">
+        <table class="data-table provenance-table">
+          <thead>
+            <tr><th>Source</th><th>Contribution</th><th>License</th><th>Reference</th></tr>
+          </thead>
+          <tbody id="provenance-body">
+            <tr><td colspan="4"><div class="skeleton skeleton-line w-80"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="panel-footnote" style="border:0;padding-top:14px">
+      Model bundle and metrics are regenerated with <code>python -m ml.train</code>; dataset with
+      <code>python -m data.prepare_dataset</code>. See the README for the full pipeline.
+    </p>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+{% endblock %}

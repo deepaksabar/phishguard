@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PhishGuard uses nine machine-learning models and 48 lexical URL features to detect phishing and malicious links in real time.">
+  <meta name="theme-color" content="#050914">
+  <title>{% block title %}PhishGuard — Phishing &amp; Malicious URL Detection{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="page-{{ active }}">
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient-orb ambient-orb-a"></span>
+    <span class="ambient-orb ambient-orb-b"></span>
+    <span class="ambient-grid"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="shell nav-shell">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="PhishGuard home">
+        <svg class="brand-mark" viewBox="0 0 36 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="shield-gradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#22d3ee"/>
+              <stop offset="55%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#8b5cf6"/>
+            </linearGradient>
+          </defs>
+          <path d="M18 1.8 33.5 7v11.2c0 8.4-6.1 14.5-15.5 18.1C8.6 32.7 2.5 26.6 2.5 18.2V7z" fill="url(#shield-gradient)" opacity=".16"/>
+          <path d="M18 1.8 33.5 7v11.2c0 8.4-6.1 14.5-15.5 18.1C8.6 32.7 2.5 26.6 2.5 18.2V7z" fill="none" stroke="url(#shield-gradient)" stroke-width="1.6"/>
+          <path d="m11.2 19.6 4.3 4.3 9.3-9.6" fill="none" stroke="url(#shield-gradient)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-word">PhishGuard<span>AI</span></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="{{ url_for('index') }}" class="{{ 'is-active' if active == 'scanner' else '' }}">Scanner</a>
+        <a href="{{ url_for('analytics') }}" class="{{ 'is-active' if active == 'analytics' else '' }}">Model lab</a>
+        <a href="{{ url_for('index') }}#how-it-works">How it works</a>
+        <a href="{{ url_for('index') }}#api">API</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="status-pill {{ 'is-muted' if not best_accuracy else '' }}">
+          <span class="status-dot"></span>
+          {{ best_model_name if best_accuracy else 'Awaiting model' }}
+        </span>
+        {% if active == 'analytics' %}
+          <a class="button button-sm button-ghost" href="{{ url_for('index') }}">Run a scan</a>
+        {% else %}
+          <a class="button button-sm button-ghost" href="{{ url_for('analytics') }}">View analytics</a>
+        {% endif %}
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-sm" href="{{ url_for('index') }}">
+          <svg class="brand-mark" viewBox="0 0 36 40" aria-hidden="true">
+            <path d="M18 1.8 33.5 7v11.2c0 8.4-6.1 14.5-15.5 18.1C8.6 32.7 2.5 26.6 2.5 18.2V7z" fill="none" stroke="#22d3ee" stroke-width="1.6"/>
+            <path d="m11.2 19.6 4.3 4.3 9.3-9.6" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand-word">PhishGuard<span>AI</span></span>
+        </a>
+        <p>Lexical URL inspection with a nine-model consensus. Built for transparency, designed for speed.</p>
+        <span class="footer-badge">Flask · scikit-learn · XGBoost</span>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="{{ url_for('index') }}">URL scanner</a>
+        <a href="{{ url_for('analytics') }}">Model performance</a>
+        <a href="{{ url_for('index') }}#api">REST API</a>
+      </div>
+      <div class="footer-col">
+        <h4>Method</h4>
+        <a href="{{ url_for('analytics') }}#methodology">Evaluation notes</a>
+        <a href="{{ url_for('analytics') }}#provenance">Dataset provenance</a>
+        <a href="{{ url_for('index') }}#how-it-works">How detection works</a>
+      </div>
+      <div class="footer-col">
+        <h4>Sources</h4>
+        <a href="https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset" target="_blank" rel="noopener">PhiUSIIL · CC BY 4.0</a>
+        <a href="https://huggingface.co/datasets/Mitake/PhishingURLsANDBenignURLs" target="_blank" rel="noopener">Mitake corpus · CC BY-SA</a>
+        <a href="https://github.com/Phishing-Database/Phishing.Database" target="_blank" rel="noopener">Phishing.Database feed</a>
+      </div>
+    </div>
+    <div class="shell footer-bottom">
+      <span>© <span id="year">2026</span> PhishGuard. For research and demonstration use.</span>
+      <span class="footer-note">URLs are never fetched or executed on the server.</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

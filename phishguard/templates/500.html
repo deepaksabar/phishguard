@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Server error — PhishGuard{% endblock %}
+
+{% block content %}
+<section class="error-page">
+  <div>
+    <span class="error-code">500</span>
+    <h1>The inspector hit an unexpected error.</h1>
+    <p>Nothing was executed or fetched. Reload the page and try again; if the problem persists, check the server console for the traceback.</p>
+    <div class="verdict-actions" style="justify-content:center">
+      <a class="button button-primary" href="{{ url_for('index') }}">Back to scanner</a>
+      <a class="button button-ghost" href="{{ url_for('analytics') }}">Model lab</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
